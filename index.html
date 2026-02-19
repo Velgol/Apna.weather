@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Search Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="weather-default">
+    <!-- Top-left title and About button -->
+    <header class="top-bar">
+      <h1>☁️ Weather Search</h1>
+      <button id="about-btn" type="button" class="about-btn">About</button>
+    </header>
+
+    <!-- About content shown only when About button is clicked -->
+    <section id="about-panel" class="about-card hidden" aria-label="About Weather Search Dashboard">
+      <button id="about-close" type="button" class="about-close" aria-label="Close about">✕</button>
+      <h2>About</h2>
+      <p>
+        Weather Search Dashboard ek web-based application hai jo users ko kisi bhi city ka
+        real-time weather information provide karta hai. Is project ko BCA students ki ek team ne
+        milkar design aur develop kiya hai as a part of our academic project.
+      </p>
+      <p>
+        Yeh website HTML, CSS aur JavaScript ka use karke banayi gayi hai aur weather data ko API
+        ke through fetch karti hai. Iska main purpose hai users ko simple aur attractive interface
+        ke through temperature, date, time aur weather details show karna.
+      </p>
+
+      <h3>🔹 Key Features:</h3>
+      <ul>
+        <li>Real-time weather data</li>
+        <li>Search any city worldwide</li>
+        <li>Live date and time display</li>
+        <li>Clean and responsive UI design</li>
+        <li>API integration for accurate weather information</li>
+      </ul>
+
+      <h3>🔹 Technologies Used:</h3>
+      <ul>
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>JavaScript</li>
+        <li>Weather API</li>
+      </ul>
+    </section>
+
+    <main class="dashboard">
+      <section class="hero-details">
+        <p id="clock" class="clock">--:-- --</p>
+        <p id="city-heading" class="city-heading">Search a city</p>
+        <p id="date-heading" class="date-heading">Day, Month Date, Year</p>
+      </section>
+
+      <form id="weather-form" class="search-box" aria-label="Search weather by city">
+        <label for="city-input" class="sr-only">City name</label>
+        <input
+          id="city-input"
+          type="text"
+          placeholder="Enter city name (e.g. Delhi)"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="search-btn" aria-label="Fetch weather">🔍</button>
+      </form>
+
+      <p id="status" class="status" aria-live="polite"></p>
+
+      <section id="weather-panel" class="weather-panel hidden" aria-live="polite">
+        <article class="today-card">
+          <h2>Today</h2>
+          <img id="weather-icon" alt="Weather icon" />
+          <p id="today-desc" class="today-desc">--</p>
+          <div class="today-temps">
+            <p><span id="today-temp">--°C</span></p>
+            <p>High: <span id="today-high">--°C</span></p>
+            <p>Low: <span id="today-low">--°C</span></p>
+            <p>Feels like: <span id="today-feels">--°C</span></p>
+            <p>Humidity: <span id="today-humidity">--%</span></p>
+            <p>Wind: <span id="today-wind">-- m/s</span></p>
+          </div>
+        </article>
+
+        <article class="forecast-card">
+          <h2>Next 5 days</h2>
+          <ul id="forecast-list" class="forecast-list"></ul>
+        </article>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
